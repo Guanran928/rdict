@@ -1,6 +1,6 @@
-use rdict_core::parse::ko;
 use crate::render::{RenderExt, colors};
 use owo_colors::OwoColorize;
+use rdict_core::parse::ko;
 use std::fmt::Write;
 
 impl RenderExt for ko::ToChinese {

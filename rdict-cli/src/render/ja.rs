@@ -1,6 +1,6 @@
-use rdict_core::parse::ja;
 use crate::render::{RenderExt, colors};
 use owo_colors::OwoColorize;
+use rdict_core::parse::ja;
 use std::fmt::Write;
 
 impl RenderExt for ja::ToChinese {
