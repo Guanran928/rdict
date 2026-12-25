@@ -2,8 +2,10 @@
   lib,
   stdenv,
   rustPlatform,
+  sqlite,
   installShellFiles,
   writableTmpDirAsHomeHook,
+  pkg-config,
 }:
 let
   version = "0.3.0";
@@ -23,10 +25,20 @@ rec {
 
     buildAndTestSubdir = "./rdict-cli";
 
-    nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-      installShellFiles
-      writableTmpDirAsHomeHook
-    ];
+    buildInputs = [ sqlite ];
+
+    nativeBuildInputs =
+      lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+        installShellFiles
+        writableTmpDirAsHomeHook
+      ]
+      ++ [
+        pkg-config
+      ];
+
+    env = {
+      LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+    };
 
     postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
       installShellCompletion --cmd rdict \
@@ -50,9 +62,19 @@ rec {
       lockFile = ./Cargo.lock;
     };
 
-    nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-      writableTmpDirAsHomeHook
-    ];
+    buildInputs = [ sqlite ];
+
+    nativeBuildInputs =
+      lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+        writableTmpDirAsHomeHook
+      ]
+      ++ [
+        pkg-config
+      ];
+
+    env = {
+      LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+    };
 
     buildAndTestSubdir = "./rdict-telegram";
 
