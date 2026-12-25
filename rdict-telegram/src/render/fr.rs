@@ -6,7 +6,7 @@ impl RenderExt for fr::ToChinese {
     fn render(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if let Some(ph) = &self.pronunciation {
@@ -40,7 +40,7 @@ impl RenderExt for fr::ToFrench {
     fn render(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {

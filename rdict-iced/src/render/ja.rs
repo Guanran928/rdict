@@ -1,6 +1,5 @@
-use iced::font;
 use iced::widget::{column, container, scrollable, text};
-use iced::{Element, Font, Length};
+use iced::{Element, Length};
 use rdict_core::parse::ja::{ToChinese, ToJapanese};
 
 use crate::{
@@ -71,7 +70,7 @@ pub fn to_japanese(te: &ToJapanese) -> Element<'_, Message> {
             let item: Element<'_, Message> = if meaning.point.is_empty() {
                 list_item(text(&meaning.definition))
             } else {
-                comparison(&meaning.point, &meaning.definition).into()
+                comparison(&meaning.point, &meaning.definition)
             };
             children = children.push(item);
         }

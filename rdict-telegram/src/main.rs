@@ -1,4 +1,6 @@
 #![forbid(unsafe_code)]
+// TODO: Remove after Teloxide's releases a new version
+#![allow(unreachable_code)]
 
 mod render;
 

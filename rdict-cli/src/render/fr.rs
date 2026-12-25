@@ -7,7 +7,7 @@ impl RenderExt for fr::ToChinese {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if let Some(ph) = &self.pronunciation {
@@ -39,7 +39,7 @@ impl RenderExt for fr::ToChinese {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if let Some(ph) = &self.pronunciation {
@@ -73,7 +73,7 @@ impl RenderExt for fr::ToFrench {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
@@ -99,7 +99,7 @@ impl RenderExt for fr::ToFrench {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {

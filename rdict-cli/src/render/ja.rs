@@ -7,7 +7,7 @@ impl RenderExt for ja::ToChinese {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if let Some(pr) = &self.pronunciation {
@@ -56,7 +56,7 @@ impl RenderExt for ja::ToChinese {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if let Some(pr) = &self.pronunciation {
@@ -101,7 +101,7 @@ impl RenderExt for ja::ToJapanese {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
@@ -130,7 +130,7 @@ impl RenderExt for ja::ToJapanese {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
