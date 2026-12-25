@@ -2,28 +2,43 @@
   lib,
   stdenv,
   rustPlatform,
+  sqlite,
   installShellFiles,
   writableTmpDirAsHomeHook,
+  pkg-config,
 }:
 let
   version = "0.3.0";
   src = lib.cleanSource ./.;
-  cargoHash = "sha256-buU7xWrxkf9UHvDUZq0WRyXdKJMrQPUQxYm2xKdfegQ=";
 in
 rec {
   default = rdict;
 
   rdict = rustPlatform.buildRustPackage {
-    inherit version src cargoHash;
+    inherit version src;
 
     pname = "rdict";
 
+    cargoLock = {
+      lockFile = ./Cargo.lock;
+    };
+
     buildAndTestSubdir = "./rdict-cli";
 
-    nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-      installShellFiles
-      writableTmpDirAsHomeHook
-    ];
+    buildInputs = [ sqlite ];
+
+    nativeBuildInputs =
+      lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+        installShellFiles
+        writableTmpDirAsHomeHook
+      ]
+      ++ [
+        pkg-config
+      ];
+
+    env = {
+      LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+    };
 
     postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
       installShellCompletion --cmd rdict \
@@ -39,13 +54,27 @@ rec {
   };
 
   rdict-telegram = rustPlatform.buildRustPackage {
-    inherit version src cargoHash;
+    inherit version src;
 
     pname = "rdict-telegram";
 
-    nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-      writableTmpDirAsHomeHook
-    ];
+    cargoLock = {
+      lockFile = ./Cargo.lock;
+    };
+
+    buildInputs = [ sqlite ];
+
+    nativeBuildInputs =
+      lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+        writableTmpDirAsHomeHook
+      ]
+      ++ [
+        pkg-config
+      ];
+
+    env = {
+      LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+    };
 
     buildAndTestSubdir = "./rdict-telegram";
 

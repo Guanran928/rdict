@@ -1,13 +1,13 @@
-use crate::parse::fr;
-use crate::render::{Render, colors};
+use crate::render::{RenderExt, colors};
 use owo_colors::OwoColorize;
+use rdict_core::parse::fr;
 use std::fmt::Write;
 
-impl Render for fr::ToChinese {
+impl RenderExt for fr::ToChinese {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if let Some(ph) = &self.pronunciation {
@@ -39,7 +39,7 @@ impl Render for fr::ToChinese {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if let Some(ph) = &self.pronunciation {
@@ -69,11 +69,11 @@ impl Render for fr::ToChinese {
     }
 }
 
-impl Render for fr::ToFrench {
+impl RenderExt for fr::ToFrench {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
@@ -99,7 +99,7 @@ impl Render for fr::ToFrench {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {

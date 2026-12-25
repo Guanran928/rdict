@@ -1,13 +1,13 @@
-use crate::parse::en;
-use crate::render::{Render, colors};
+use crate::render::{RenderExt, colors};
 use owo_colors::OwoColorize;
+use rdict_core::parse::en;
 use std::fmt::Write;
 
-impl Render for en::ToChinese {
+impl RenderExt for en::ToChinese {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if self.pronunciation.uk.is_some() || self.pronunciation.us.is_some() {
@@ -52,7 +52,7 @@ impl Render for en::ToChinese {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if self.pronunciation.uk.is_some() || self.pronunciation.us.is_some() {
@@ -95,11 +95,11 @@ impl Render for en::ToChinese {
     }
 }
 
-impl Render for en::ToEnglish {
+impl RenderExt for en::ToEnglish {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
@@ -125,7 +125,7 @@ impl Render for en::ToEnglish {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {

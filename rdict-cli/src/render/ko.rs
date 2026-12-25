@@ -1,13 +1,13 @@
-use crate::parse::ko;
-use crate::render::{Render, colors};
+use crate::render::{RenderExt, colors};
 use owo_colors::OwoColorize;
+use rdict_core::parse::ko;
 use std::fmt::Write;
 
-impl Render for ko::ToChinese {
+impl RenderExt for ko::ToChinese {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
@@ -33,7 +33,7 @@ impl Render for ko::ToChinese {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
@@ -57,11 +57,11 @@ impl Render for ko::ToChinese {
     }
 }
 
-impl Render for ko::ToKorean {
+impl RenderExt for ko::ToKorean {
     fn render_colored(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text.bold()).unwrap();
+        writeln!(output, "{}", self.input_text.bold()).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
@@ -92,7 +92,7 @@ impl Render for ko::ToKorean {
     fn render_plain(&self) -> String {
         let mut output = String::new();
 
-        writeln!(output, "{}", &self.input_text).unwrap();
+        writeln!(output, "{}", self.input_text).unwrap();
         writeln!(output).unwrap();
 
         if !self.meanings.is_empty() {
